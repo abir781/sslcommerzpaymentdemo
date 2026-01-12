@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h3>Amount: <input id="amount" value="100"></h3>
+    <button onclick="pay()">Pay Now</button>
+    
+    <script>
+    async function pay() {
+        const amount = document.getElementById('amount').value;
+        const res = await fetch('http://localhost:3000/pay', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ amount: amount })
+        });
+        const data = await res.json();
+        if(data.url) window.location.href = data.url;
+        else alert('Error: ' + data.error);
+    }
+    </script>
+    
+</body>
+</html>
